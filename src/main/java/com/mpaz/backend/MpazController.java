@@ -23,7 +23,6 @@ public class MpazController {
     @Autowired
     private EvaluacionRepository evalRepo;
 
-    // Crea 3 usuarios de prueba y 2 guías al arrancar si la base está vacía
     @Bean
     CommandLineRunner cargarDatosIniciales() {
         return args -> {
@@ -74,7 +73,7 @@ public class MpazController {
         };
     }
 
-    // 1. REGISTRO DE USUARIO
+
     @PostMapping("/auth/register")
     public ResponseEntity<Usuario> registrar(@RequestBody Usuario nuevo) {
         if (usuarioRepo.existsByUsername(nuevo.username)) {
@@ -84,7 +83,7 @@ public class MpazController {
         return ResponseEntity.ok(guardado);
     }
 
-    // 2. INICIO DE SESIÓN
+
     @PostMapping("/auth/login")
     public ResponseEntity<Usuario> login(@RequestBody Usuario datos) {
         Usuario encontrado = usuarioRepo.findByUsernameAndPassword(datos.username, datos.password);
@@ -94,7 +93,7 @@ public class MpazController {
         return ResponseEntity.ok(encontrado);
     }
 
-    // 3. CREAR MATERIAL (Docente -> EN_REVISION | UTP -> PUBLICADO)
+
     @PostMapping("/materials")
     public Material crearMaterial(@RequestBody Material mat) {
         if (mat.authorRole != null && mat.authorRole.equalsIgnoreCase("UTP")) {
@@ -105,19 +104,19 @@ public class MpazController {
         return materialRepo.save(mat);
     }
 
-    // 4. LISTAR TODOS LOS MATERIALES (Para UTP y Docente)
+
     @GetMapping("/materials")
     public List<Material> listarTodos() {
         return materialRepo.findAll();
     }
 
-    // 5. LISTAR SOLO MATERIALES PUBLICADOS (Para Estudiante)
+
     @GetMapping("/materials/published")
     public List<Material> listarPublicados() {
         return materialRepo.findByStatus("PUBLICADO");
     }
 
-    // 6. AUTORIZAR O RECHAZAR MATERIAL (Jefe UTP)
+
     @PutMapping("/materials/{id}/status")
     public ResponseEntity<Material> cambiarEstado(@PathVariable Long id, @RequestParam String status) {
         Optional<Material> opcion = materialRepo.findById(id);
@@ -130,7 +129,6 @@ public class MpazController {
         return ResponseEntity.notFound().build();
     }
 
-    // 7. ELIMINAR MATERIAL
     @DeleteMapping("/materials/{id}")
     public ResponseEntity<Void> eliminarMaterial(@PathVariable Long id) {
         if (materialRepo.existsById(id)) {
@@ -140,13 +138,12 @@ public class MpazController {
         return ResponseEntity.notFound().build();
     }
 
-    // 8. GUARDAR EVALUACIÓN DEL ESTUDIANTE
+
     @PostMapping("/evaluations")
     public Evaluacion guardarEvaluacion(@RequestBody Evaluacion ev) {
         return evalRepo.save(ev);
     }
 
-    // 9. OBTENER PROGRESO DEL ESTUDIANTE
     @GetMapping("/evaluations/{username}")
     public List<Evaluacion> obtenerProgreso(@PathVariable String username) {
         return evalRepo.findByStudentUsername(username);

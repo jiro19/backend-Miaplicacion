@@ -10,17 +10,17 @@ public class Material {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    public String subject;      // Lenguaje, Matemática, etc.
-    public String unitName;     // Unidad 1, Unidad 2, Prueba Final
-    public String oaCode;       // OA 01, OA 02
-    public String description;  // Título de la guía
+    public String subject;      
+    public String unitName;    
+    public String oaCode;       
+    public String description;  
 
     @Column(length = 3000)
-    public String contentBody;  // Texto completo para que el alumno lo descargue
+    public String contentBody;  
 
-    public String status;       // EN_REVISION, PUBLICADO, RECHAZADO
-    public String authorRole;   // DOCENTE o UTP
-    public String dateCreated;  // Fecha
+    public String status;       
+    public String authorRole;   
+    public String dateCreated;  
 
     public Material() {
     }
