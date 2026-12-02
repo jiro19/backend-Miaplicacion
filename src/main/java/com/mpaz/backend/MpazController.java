@@ -117,6 +117,23 @@ public class MpazController {
     }
 
 
+    @PutMapping("/materials/{id}")
+    public ResponseEntity<Material> actualizarMaterial(@PathVariable Long id, @RequestBody Material datos) {
+        Optional<Material> opcion = materialRepo.findById(id);
+        if (opcion.isPresent()) {
+            Material mat = opcion.get();
+            mat.subject = datos.subject;
+            mat.unitName = datos.unitName;
+            mat.oaCode = datos.oaCode;
+            mat.description = datos.description;
+            mat.contentBody = datos.contentBody;
+            Material actualizado = materialRepo.save(mat);
+            return ResponseEntity.ok(actualizado);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+
     @PutMapping("/materials/{id}/status")
     public ResponseEntity<Material> cambiarEstado(@PathVariable Long id, @RequestParam String status) {
         Optional<Material> opcion = materialRepo.findById(id);
